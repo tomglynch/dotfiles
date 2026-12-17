@@ -98,9 +98,12 @@ unalias s 2>/dev/null
 # s <text> speaks once; bare s keeps reading lines until Ctrl-D
 function s {
   if (( $# )); then say -a "BlackHole 2ch" "$*" &! say "$*"; return; fi
+  fc -ap  # own up-arrow history, dropped on exit so shell history stays clean
   local line
-  while read -r "line?say> "; do
-    [[ -n $line ]] && { say -a "BlackHole 2ch" "$line" &! say "$line" }
+  while line=''; vared -ehp 'say> ' line; do
+    [[ -n $line ]] || continue
+    print -rs -- "$line"
+    say -a "BlackHole 2ch" "$line" &! say "$line"
   done
   echo
 }
