@@ -95,7 +95,15 @@ alias f='open -a Finder ./'
 alias v="code"
 alias zed="open -a /Applications/Zed.app ./"
 unalias s 2>/dev/null
-function s { say -a "BlackHole 2ch" "$*" &! say "$*" }
+# s <text> speaks once; bare s keeps reading lines until Ctrl-D
+function s {
+  if (( $# )); then say -a "BlackHole 2ch" "$*" &! say "$*"; return; fi
+  local line
+  while read -r "line?say> "; do
+    [[ -n $line ]] && { say -a "BlackHole 2ch" "$line" &! say "$line" }
+  done
+  echo
+}
 alias t='open -a iTerm ./'
 unalias dcu 2>/dev/null
 _ensure_docker() {
