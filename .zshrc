@@ -94,7 +94,8 @@ alias ..="cd .."
 alias f='open -a Finder ./'  
 alias v="code"
 alias zed="open -a /Applications/Zed.app ./"
-s() { say -a "BlackHole 2ch" "$*" &! say "$*" }
+unalias s 2>/dev/null
+function s { say -a "BlackHole 2ch" "$*" &! say "$*" }
 alias t='open -a iTerm ./'
 unalias dcu 2>/dev/null
 _ensure_docker() {
