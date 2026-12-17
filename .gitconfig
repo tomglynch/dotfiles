@@ -7,3 +7,8 @@
 	path = ~/.gitconfig-prog
 [core]
 	excludesFile = /Users/tlynch/.gitignore_global
+[url "https://github.com/"]
+	insteadOf = git@github.com:
+[credential "https://github.com"]
+	helper = 
+	helper = !gh auth git-credential

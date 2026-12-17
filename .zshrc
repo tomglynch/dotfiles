@@ -94,7 +94,7 @@ alias ..="cd .."
 alias f='open -a Finder ./'  
 alias v="code"
 alias zed="open -a /Applications/Zed.app ./"
-alias s="open -a /Applications/Sourcetree.app ./"
+s() { say -a "BlackHole 2ch" "$*" &! say "$*" }
 alias t='open -a iTerm ./'
 unalias dcu 2>/dev/null
 _ensure_docker() {
@@ -238,8 +238,8 @@ dcu() {
     local n=$QZ_SLOT
     # The alias is lost on reboot.
     if ! ifconfig lo0 | grep -q "inet 127.0.0.$n "; then
-      echo "127.0.0.$n isn't set up. Run: sudo ifconfig lo0 alias 127.0.0.$n up"
-      return 1
+      echo "Adding 127.0.0.$n (cleared by the last restart), needs your password ..."
+      sudo ifconfig lo0 alias 127.0.0.$n up || return 1
     fi
     if ! grep -q "app-$n.qz.test" /etc/hosts; then
       echo "/etc/hosts is missing slot $n. Run: sudo sh -c \
@@ -297,6 +297,7 @@ dcr() {
   dcu "$@"
 }
 for n in 2 3 4; do alias dcu-$n="dcu $n" dcd-$n="dcd $n" dcr-$n="dcr $n"; done; unset n
+alias dcu-1=dcu dcd-1=dcd dcr-1=dcr
 
 alias up="docker compose run --rm client pnpm install && docker compose up"
 
@@ -311,6 +312,9 @@ alias kc="kubectx"
 alias kcs="kubectx staging"
 alias kcp="kubectx prod"
 alias kcd="kubectx dev"
+
+# bare `qz` jumps to the repo dir; with args it's the k8s-apps cli
+qz() { if (( $# )); then command qz "$@"; else cd ~/qz && ls; fi }
 
 # k8s-apps qz cli — subshell so your cwd is unchanged when they exit
 qzms() { (cd ~/qz/k8s-apps && uv run qz monitor staging "$@") }
